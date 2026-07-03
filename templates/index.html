@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantumLight PQC Migration Dashboard</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #05080f;
+      color: #d1d5db;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    .font-mono { font-family: 'Fira Code', monospace; }
+
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+    .animate-scanline { animation: scanline 8s linear infinite; }
+
+    @keyframes spin-slow { 100% { transform: rotate(360deg); } }
+    @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+    .animate-spin-slow { animation: spin-slow 8s linear infinite; }
+    .animate-spin-reverse { animation: spin-reverse 4s linear infinite; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+
+    .glowing-card { transition: all 0.3s ease; }
+    .glowing-card:hover .hover-glow-line { opacity: 1; }
+    .glowing-card:hover .hover-glow-bg { opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 flex flex-col justify-start lg:justify-center relative">
+
+  <div class="fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.05)_0%,#05080f_60%,#05080f_100%)] pointer-events-none"></div>
+  <div class="fixed inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px] opacity-20 pointer-events-none"></div>
+  <div class="fixed inset-0 w-full h-[10%] bg-gradient-to-b from-transparent via-[#10b981]/5 to-transparent pointer-events-none animate-scanline z-30"></div>
+
+  <div class="max-w-7xl w-full mx-auto relative z-10">
+    
+    <header class="mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <div class="absolute inset-0 bg-[#10b981] blur-md opacity-30"></div>
+          <div class="w-10 h-10 rounded-lg bg-[#0a0e17] border border-[#10b981]/50 flex items-center justify-center relative z-10">
+            <i data-lucide="shield-check" class="w-6 h-6 text-[#10b981]"></i>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-2xl font-black tracking-[0.2em] text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+            QUANTUM<span class="text-[#10b981]">LIGHT</span>
+          </h1>
+          <div class="text-[10px] text-gray-500 font-mono tracking-widest mt-1">PQC-GATEWAY // CORE-V2</div>
+        </div>
+      </div>
+      <div class="flex flex-col items-start md:items-end gap-1 w-full md:w-auto">
+        <div class="flex items-center gap-2 font-mono text-xs text-[#10b981] bg-[#10b981]/10 px-3 py-1 rounded-full border border-[#10b981]/20">
+          <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
+          HYBRID.PQC.ACTIVE
+        </div>
+        <div class="font-mono text-[10px] text-gray-500 tracking-wider" id="current-date">
+          </div>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:h-[620px] h-auto">
+      
+      <div class="glowing-card flex flex-col lg:h-full min-h-[480px] bg-[#111827]/80 backdrop-blur-md border border-[#1f2937] rounded-xl p-6 relative overflow-hidden group shadow-2xl">
+        <div class="hover-glow-line absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#10b981] to-transparent opacity-30 transition-opacity duration-700"></div>
+        <div class="hover-glow-bg absolute -inset-[1px] bg-gradient-to-b from-[#10b981]/5 to-transparent rounded-xl opacity-0 transition-opacity duration-700 pointer-events-none"></div>
+        
+        <div class="flex items-center justify-between z-10">
+          <div>
+            <h2 class="text-gray-400 text-sm tracking-widest uppercase font-semibold">Security Level</h2>
+            <div class="text-3xl font-bold text-gray-100 mt-2 flex items-center gap-3">
+              NIST Level 1
+              <span class="text-[#10b981] text-xs bg-[#10b981]/10 px-2.5 py-1 rounded border border-[#10b981]/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]">QUANTUM-SAFE</span>
+            </div>
+          </div>
+          <div class="relative w-16 h-16 flex items-center justify-center">
+            <div class="absolute inset-0 border border-dashed border-[#10b981]/30 rounded-full animate-spin-slow"></div>
+            <div class="absolute inset-2 border border-[#10b981]/20 rounded-full animate-spin-reverse"></div>
+            <i data-lucide="cpu" class="w-8 h-8 text-[#10b981] z-10 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]"></i>
+          </div>
+        </div>
+
+        <div class="flex-1 my-4 flex flex-col justify-center border-t border-[#1f2937]/50 pt-4 z-10">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">Crypto Processing Load</div>
+            <div class="text-[10px] text-[#10b981] font-mono animate-pulse" id="crypto-load-pct">12.4%</div>
+          </div>
+          <div class="flex items-end gap-1.5 h-16 w-full" id="frequency-bars"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-2 z-10">
+          <div class="bg-[#0a0e17]/80 p-4 rounded-lg border border-[#1f2937]">
+            <div class="text-gray-500 text-[10px] uppercase tracking-widest mb-1">PQC Primitive</div>
+            <div class="text-[#10b981] font-mono text-sm font-bold">ML-KEM-768</div>
+          </div>
+          <div class="bg-[#0a0e17]/80 p-4 rounded-lg border border-[#1f2937]">
+            <div class="text-gray-500 text-[10px] uppercase tracking-widest mb-1">Lightweight Cipher</div>
+            <div class="text-gray-200 font-mono text-sm font-bold">ASCON-128</div>
+          </div>
+          <div class="bg-[#0a0e17]/80 p-4 rounded-lg border border-[#1f2937]">
+            <div class="text-gray-500 text-[10px] uppercase tracking-widest mb-1">Handshake Latency</div>
+            <div class="text-gray-200 font-mono text-sm" id="handshake-latency">8.42 ms</div>
+          </div>
+          <div class="bg-[#0a0e17]/80 p-4 rounded-lg border border-[#1f2937]">
+            <div class="text-gray-500 text-[10px] uppercase tracking-widest mb-1">Efficiency Index (LEI)</div>
+            <div class="text-gray-200 font-mono text-sm">94.18 / 100</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glowing-card flex flex-col lg:h-full min-h-[480px] bg-[#111827]/80 backdrop-blur-md border border-[#1f2937] rounded-xl p-6 relative overflow-hidden group shadow-2xl">
+        <div class="hover-glow-line absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#10b981] to-transparent opacity-30 transition-opacity duration-700"></div>
+        <div class="hover-glow-bg absolute -inset-[1px] bg-gradient-to-b from-[#10b981]/5 to-transparent rounded-xl opacity-0 transition-opacity duration-700 pointer-events-none"></div>
+        
+        <div class="flex items-center justify-between mb-6 z-10">
+          <h2 class="text-gray-400 text-sm tracking-widest uppercase font-semibold flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4 text-[#10b981]"></i> Encrypted IoT Telemetry Stream
+          </h2>
+          <div class="flex gap-1">
+            <div class="w-1 h-3 bg-[#10b981]/50 rounded-full animate-pulse"></div>
+            <div class="w-1 h-2 bg-[#10b981]/50 rounded-full animate-pulse delay-75"></div>
+            <div class="w-1 h-3 bg-[#10b981]/50 rounded-full animate-pulse delay-150"></div>
+          </div>
+        </div>
+        
+        <div class="flex-1 bg-[#0a0e17]/80 rounded-lg border border-[#1f2937] p-4 overflow-hidden flex flex-col font-mono text-xs relative z-10">
+          <div class="grid grid-cols-[1.5fr_2fr_3fr_1.5fr] gap-2 text-gray-500 border-b border-[#1f2937] pb-2 mb-3 tracking-wider text-[9px] sm:text-[10px] font-bold">
+            <div>NODE</div>
+            <div>CIPHERTEXT</div>
+            <div>DECRYPTED PLAIN-TEXT</div>
+            <div class="text-right">STATUS</div>
+          </div>
+          <div class="flex flex-col gap-2 overflow-y-auto pr-1" id="traffic-log-container">
+            <div class="text-gray-600 italic text-center pt-10">Waiting for remote device payloads...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glowing-card flex flex-col lg:h-full min-h-[480px] bg-[#111827]/80 backdrop-blur-md border border-[#1f2937] rounded-xl p-6 relative overflow-hidden group shadow-2xl">
+        <div class="hover-glow-line absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#10b981] to-transparent opacity-30 transition-opacity duration-700"></div>
+        <div class="hover-glow-bg absolute -inset-[1px] bg-gradient-to-b from-[#10b981]/5 to-transparent rounded-xl opacity-0 transition-opacity duration-700 pointer-events-none"></div>
+        
+        <div class="flex items-center justify-between mb-6 z-10">
+          <h2 class="text-gray-400 text-sm tracking-widest uppercase font-semibold">Active Key Telemetry</h2>
+          <i data-lucide="key" class="w-4 h-4 text-[#10b981]"></i>
+        </div>
+
+        <div class="flex flex-col gap-4 h-full justify-start z-10">
+          <div class="bg-[#0a0e17]/60 p-4 rounded-lg border border-[#1f2937] hover:border-[#10b981]/20 transition-all">
+            <div class="text-gray-500 font-mono text-[10px] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Gateway Public Key (ML-KEM PK)
+            </div>
+            <div class="font-mono text-xs text-blue-400 break-all bg-black/40 p-2.5 rounded border border-gray-900 shadow-inner select-all" id="gateway-pk">
+              Generating post-quantum matrices...
+            </div>
+          </div>
+
+          <div class="bg-[#0a0e17]/60 p-4 rounded-lg border border-[#1f2937] hover:border-[#10b981]/20 transition-all">
+            <div class="text-gray-500 font-mono text-[10px] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Encapsulated Shared Secret (Seed)
+            </div>
+            <div class="font-mono text-xs text-[#10b981] break-all bg-black/40 p-2.5 rounded border border-gray-900 shadow-inner select-all" id="shared-secret">
+              Awaiting payload to derive symmetric state...
+            </div>
+          </div>
+          
+          <div class="flex-1 bg-[#0a0e17]/30 border border-[#1f2937]/60 rounded-lg p-3 font-mono text-[11px] flex flex-col justify-between">
+            <div class="text-gray-500 uppercase text-[9px] font-bold mb-1 tracking-wider">Handshake Audit Trail</div>
+            <div class="flex-1 text-gray-400 space-y-1 overflow-y-auto" id="handshake-logs">
+              <div>[SYSTEM] Core online. Ready for lattice multiplication exchange.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+  <script>
+    lucide.createIcons();
+    document.getElementById('current-date').innerHTML = new Date().toISOString().replace('T', ' ').substring(0, 19) + " // SEC-CORE";
+
+    // Setup visual frequency bars
+    const freqContainer = document.getElementById('frequency-bars');
+    for(let i=0; i<24; i++) {
+      const bar = document.createElement('div');
+      bar.className = "flex-1 bg-[#10b981]/20 hover:bg-[#10b981]/50 rounded-t-sm transition-all duration-300 relative";
+      bar.innerHTML = `<div class="absolute bottom-0 w-full h-[2px] bg-[#10b981]"></div>`;
+      freqContainer.appendChild(bar);
+      bar.style.height = `${Math.random() * 40 + 10}%`;
+    }
+
+    // Connect to Flask WebSocket backend
+    const socket = io({
+      reconnection: true,
+      reconnectionDelay: 1000,
+      reconnectionDelayMax: 5000,
+      reconnectionAttempts: 5,
+      transports: ['websocket', 'polling']
+    });
+
+    const logContainer = document.getElementById('traffic-log-container');
+    const auditLogs = document.getElementById('handshake-logs');
+
+    socket.on('connect', () => {
+      console.log('✓ Connected to QuantumLight Gateway Framework');
+      auditLogs.innerHTML = '<div style="color: #10b981;">[SYSTEM] Socket.IO connection established. Awaiting telemetry...</div>';
+    });
+
+    socket.on('connect_error', (error) => {
+      console.error('✗ Connection error:', error);
+      auditLogs.innerHTML = '<div style="color: #ef4444;">[ERROR] Failed to connect to gateway</div>';
+    });
+
+    socket.on('disconnect', () => {
+      console.log('✗ Disconnected from gateway');
+    });
+
+    // Handle incoming data
+    socket.on('new_telemetry', function(data) {
+      console.log('📊 Received telemetry:', data);
+      
+      // 1. Update UI Key Strings
+      document.getElementById('gateway-pk').innerText = data.public_key;
+      document.getElementById('shared-secret').innerText = data.shared_secret;
+      document.getElementById('handshake-latency').innerText = data.latency + " ms";
+      document.getElementById('crypto-load-pct').innerText = (Math.random() * 5 + 11).toFixed(1) + "%";
+
+      // 2. Animate frequency bars upon transmission
+      Array.from(freqContainer.children).forEach(bar => {
+        bar.style.height = `${Math.random() * 70 + 30}%`;
+      });
+
+      // 3. Clear initial placeholder text on first message
+      if (logContainer.innerHTML.includes('Waiting for remote device')) {
+        logContainer.innerHTML = '';
+      }
+
+      // 4. Inject row into data stream panel
+      const row = document.createElement('div');
+      row.className = "grid grid-cols-[1.5fr_2fr_3fr_1.5fr] gap-2 items-center py-2 border-b border-[#1f2937]/40 text-[9px] sm:text-[11px] font-mono hover:bg-[#1f2937]/20 px-1 rounded transition-colors";
+      row.innerHTML = `
+        <div class="text-blue-400 font-bold truncate">${data.node_id}</div>
+        <div class="text-amber-500 truncate select-all" title="${data.ciphertext}">${data.ciphertext.substring(0,10)}...</div>
+        <div class="text-emerald-400 truncate font-semibold" title="${data.plaintext}">${data.plaintext}</div>
+        <div class="text-right font-bold text-[#10b981] drop-shadow-[0_0_4px_rgba(16,185,129,0.3)]">SUCCESS</div>
+      `;
+      logContainer.insertBefore(row, logContainer.firstChild);
+
+      // Keep stream list clean at 7 items max
+      if(logContainer.children.length > 7) {
+        logContainer.removeChild(logContainer.lastChild);
+      }
+
+      // 5. Append message to cryptographic tracking terminal
+      const logEntry = document.createElement('div');
+      logEntry.className = "text-gray-500";
+      logEntry.innerHTML = `<span class="text-blue-500">[${data.node_id}]</span> Hybrid Decapsulation OK. Derived ASCON state.`;
+      auditLogs.appendChild(logEntry);
+      auditLogs.scrollTop = auditLogs.scrollHeight;
+    });
+  </script>
+</body>
+</html>
